@@ -1,0 +1,24 @@
+{
+  "name": "blog-v2",
+  "version": "1.0.1",
+  "description": "个人blog-v2",
+  "keywords": [
+    "blog"
+  ],
+  "homepage": "https://github.com/Cnkrru/Blog-v2#readme",
+  "bugs": {
+    "url": "https://github.com/Cnkrru/Blog-v2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cnkrru/Blog-v2.git"
+  },
+  "license": "MIT",
+  "author": "Cnkrru",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/index.js"
+  }
+}
