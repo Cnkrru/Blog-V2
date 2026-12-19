@@ -1,0 +1,78 @@
+/* 顶部栏：横向排列、垂直居中，底部细线分隔 */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    padding: 0 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+}
+
+/* 站点标志占位 */
+.logo {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #3b82f6;
+}
+
+/* 导航占满中部剩余空间 */
+.nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* 按钮组靠右，不与导航抢空间 */
+.btn-list {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 占位按钮：方形，悬停与聚焦有反馈 */
+.btn-placehold {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    cursor: pointer;
+}
+
+.btn-placehold:hover {
+    background: #f3f4f6;
+}
+
+.btn-placehold:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* 搜索框占位：圆角胶囊，固定宽度 */
+.search {
+    flex: none;
+    width: 220px;
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 18px;
+    background: #f9fafb;
+}
+
+/* 窄屏压缩间距与搜索框宽度 */
+@media (max-width: 768px) {
+    .header {
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .search {
+        width: 140px;
+    }
+}
