@@ -1,0 +1,54 @@
+/* 页脚：顶部一条分隔线，版权居中 */
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.copyright {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+/* 回到顶部：右下角固定圆形按钮，滚动超过一屏后由脚本显示 */
+.back-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    box-shadow: var(--shadow-float);
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.back-top.is-show {
+    display: inline-flex;
+}
+
+.back-top:hover {
+    color: var(--link);
+    border-color: var(--link);
+}
+
+@media (max-width: 640px) {
+    .back-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 36px;
+        height: 36px;
+    }
+}

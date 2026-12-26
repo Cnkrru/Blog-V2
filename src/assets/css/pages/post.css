@@ -1,0 +1,383 @@
+/* 文章页：头部元信息、字数统计与发更日期，正文排版在 content.css */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 正文单栏 */
+.post-main {
+    width: 100%;
+    min-width: 0;
+}
+
+/* 文章头部：标题与元信息，底部分隔线 */
+.post-head {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-title {
+    margin: 0 0 0.7rem;
+    font-size: 1.7rem;
+    line-height: 1.35;
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-soft);
+    font-size: 12.5px;
+}
+
+.post-category,
+.post-tag {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--tag-bg);
+}
+
+/* 字数与阅读时长：一左一右的同款卡片 */
+.post-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.9rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-size: 12.5px;
+}
+
+.post-stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.post-stat-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+}
+
+.post-stat-value {
+    color: var(--text);
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+}
+
+/* 发布与更新：和字数条同款卡片，一条里左右两段 */
+.post-edit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin: -0.6rem 0 1.5rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-size: 12.5px;
+}
+
+.post-edit-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.post-edit-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+}
+
+.post-edit-label {
+    color: var(--text-soft);
+}
+
+.post-edit-value {
+    color: var(--text);
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+}
+
+/* 更新记录：日期条下面的同款卡片，一条记录一行 */
+.post-history {
+    margin: -0.9rem 0 1.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+}
+
+.post-history-head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.post-history-head svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+}
+
+.post-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.post-history-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.post-history-item time {
+    flex-shrink: 0;
+    color: var(--text-soft);
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 12px;
+}
+
+/* 纯说明没有日期，时间列不留空白 */
+.post-history-item time:empty {
+    display: none;
+}
+
+/* 目录按钮：常驻右下，浮在回到顶部按钮上方 */
+.post-toc-btn {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 4.75rem;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    box-shadow: var(--shadow-float);
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.post-toc-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-toc-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 目录弹层：原生 dialog 居中，遮罩压暗背景 */
+.post-toc-dialog {
+    width: min(560px, calc(100vw - 2rem));
+    max-height: min(70vh, 560px);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    color: var(--text);
+    box-shadow: var(--shadow-dialog);
+}
+
+/* 打开态：只有展开时才改成纵向布局，否则会盖掉浏览器默认的关闭态 */
+.post-toc-dialog.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+.post-toc-dialog::backdrop {
+    background: var(--overlay);
+    backdrop-filter: blur(2px);
+}
+
+.post-toc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-toc-title {
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.post-toc-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.post-toc-close:hover {
+    background: var(--tag-bg);
+    color: var(--text);
+}
+
+.post-toc-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+}
+
+.post-toc-item {
+    padding: 0.35rem 0.6rem;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.post-toc-item:hover {
+    color: var(--text);
+    background: var(--tag-bg);
+    text-decoration: none;
+}
+
+/* 当前章节：左侧色条 + 高亮 */
+.post-toc-item.is-on {
+    border-left-color: var(--accent);
+    background: var(--tag-bg);
+    color: var(--accent);
+}
+
+/* 三级标题在目录里缩进一档 */
+.post-toc-item-l3 {
+    padding-left: 1.4rem;
+}
+
+/* 上下篇：两列卡片，窄屏折成一列 */
+.post-nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+.post-nav-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--text);
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.post-nav-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+/* 没有上一篇或下一篇：占位提示，弱化显示 */
+.post-nav-item.is-empty {
+    opacity: 0.55;
+}
+
+.post-nav-item:last-child {
+    text-align: right;
+}
+
+.post-nav-label {
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.post-nav-title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 中等屏：上下篇由两列折成一列 */
+@media (max-width: 768px) {
+    .post-nav {
+        flex-direction: column;
+    }
+
+    .post-nav-item:last-child {
+        text-align: left;
+    }
+}
+
+/* 超窄屏：标题、日期条与浮动按钮同步收一档 */
+@media (max-width: 640px) {
+    .post-title {
+        font-size: 1.4rem;
+    }
+
+    .post-edit {
+        gap: 0.85rem;
+    }
+
+    .post-history-item {
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .post-toc-btn {
+        right: 1rem;
+        bottom: 4rem;
+        width: 36px;
+        height: 36px;
+    }
+
+    .post-toc-dialog {
+        width: calc(100vw - 1.5rem);
+        max-height: 76vh;
+    }
+}

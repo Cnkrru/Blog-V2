@@ -1,0 +1,126 @@
+/* 右下角轻提示：中性面板 + 状态色图标，进出场轻移淡入 */
+.toast-box {
+    --toast-color: var(--accent);
+
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: fit-content;
+    min-width: 200px;
+    max-width: min(380px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-float);
+    color: var(--text);
+    animation: toast-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-icon {
+    display: flex;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--toast-color);
+}
+
+.toast-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.toast-mes {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.toast-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.55;
+    cursor: pointer;
+    transition:
+        opacity 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.toast-close:hover {
+    opacity: 0.9;
+    background: var(--tag-bg);
+}
+
+.toast-close svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 状态色：只作用在图标上，面板保持中性 */
+.toast-success {
+    --toast-color: var(--toast-success);
+}
+
+.toast-info {
+    --toast-color: var(--accent);
+}
+
+.toast-warning {
+    --toast-color: var(--toast-warning);
+}
+
+.toast-error {
+    --toast-color: var(--toast-error);
+}
+
+.toast-box.is-hide {
+    animation: toast-out 0.2s ease-in forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+}
+
+/* 窄屏：铺满两侧，保留安全边距 */
+@media (max-width: 480px) {
+    .toast-box {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        width: auto;
+        max-width: none;
+    }
+}

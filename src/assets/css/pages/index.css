@@ -1,0 +1,125 @@
+/* 文章列表：卡片纵向堆叠 */
+.index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+/* 文章卡片：整张卡是链接，悬停上浮 */
+.index-item {
+    display: block;
+    padding: 1.05rem 1.2rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.index-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+/* 卡片隐藏：分页按类切换，卡片自己写了 display 需要单独让位 */
+.index-item.is-hidden {
+    display: none;
+}
+
+.index-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.index-item:hover .index-title {
+    color: var(--accent);
+}
+
+.index-desc {
+    margin: 0.35rem 0 0.7rem;
+    color: var(--text-soft);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.index-category,
+.index-tag {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--tag-bg);
+}
+
+/* 分页条：卡片下方居中，页码与翻页按钮同一套胶囊样式 */
+.index-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+}
+
+/* 分页条隐藏：.index-pager 自己写了 display，按类切换需要单独让位 */
+.index-pager.is-hidden {
+    display: none;
+}
+
+.index-pager-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.index-pager-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.index-pager-btn.is-active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.index-pager-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 窄屏：卡片内边距与元信息间距收一档 */
+@media (max-width: 640px) {
+    .index-item {
+        padding: 0.95rem 1rem;
+    }
+
+    .index-meta {
+        gap: 0.35rem;
+    }
+}

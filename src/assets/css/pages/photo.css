@@ -1,0 +1,306 @@
+/* 相册列表：一行三册，封面铺满，信息压在底部 */
+.photo-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* 列表隐藏：进详情时按类切换，自己写了 display 需要单独让位 */
+.photo-list.is-hidden {
+    display: none;
+}
+
+.photo-card {
+    position: relative;
+    flex: 0 0 calc((100% - 2rem) / 3);
+    max-width: calc((100% - 2rem) / 3);
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    cursor: pointer;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-card);
+}
+
+.photo-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-card:hover .photo-cover {
+    transform: scale(1.06);
+}
+
+/* 封面信息：底部渐变遮罩，保证文字压在亮照片上也看得清 */
+.photo-info {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2rem 1rem 0.9rem;
+    text-align: left;
+    background: var(--photo-mask);
+}
+
+.photo-info .photo-name {
+    color: var(--on-dark);
+    font-size: 16px;
+    font-weight: 600;
+    text-shadow: var(--shadow-text);
+}
+
+.photo-info .photo-desc {
+    overflow: hidden;
+    color: color-mix(in srgb, var(--on-dark) 78%, transparent);
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.photo-count {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 2px 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--on-dark) 30%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--on-dark) 18%, transparent);
+    color: var(--on-dark);
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+}
+
+/* 相册详情：返回 + 标题 + 照片列表 */
+.photo-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 详情隐藏：未选中的相册按类切换 */
+.photo-detail.is-hidden {
+    display: none;
+}
+
+.photo-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.photo-back {
+    flex-shrink: 0;
+    padding: 4px 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.photo-back:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.photo-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.photo-title .photo-name {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.photo-desc {
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+/* 照片列表：与相册列表同一套排布 */
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.photo-item {
+    flex: 0 0 calc((100% - 2rem) / 3);
+    max-width: calc((100% - 2rem) / 3);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    cursor: zoom-in;
+    transition: box-shadow 0.3s ease;
+}
+
+.photo-item img {
+    display: block;
+    width: 100%;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-item:hover {
+    box-shadow: var(--shadow-card);
+}
+
+.photo-item:hover img {
+    transform: scale(1.04);
+}
+
+/* 大图查看：全屏遮罩，图片居中，两侧翻页 */
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--photo-scrim);
+    backdrop-filter: blur(8px);
+    animation: photo-viewer-in 0.2s ease;
+}
+
+/* 灯箱隐藏：按类切换，自己写了 display 需要单独让位 */
+.photo-viewer.is-hidden {
+    display: none;
+}
+
+@keyframes photo-viewer-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.photo-viewer-img {
+    max-width: 90vw;
+    max-height: 78vh;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.photo-viewer-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--on-dark) 16%, transparent);
+    color: var(--on-dark);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.photo-viewer-close:hover {
+    background: color-mix(in srgb, var(--on-dark) 30%, transparent);
+}
+
+.photo-viewer-side {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 64px;
+    border: none;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--on-dark) 16%, transparent);
+    color: var(--on-dark);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color 0.2s ease;
+}
+
+.photo-viewer-side:hover {
+    background: color-mix(in srgb, var(--on-dark) 30%, transparent);
+}
+
+.photo-viewer-prev {
+    left: 1.5rem;
+}
+
+.photo-viewer-next {
+    right: 1.5rem;
+}
+
+.photo-viewer-meta {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    max-width: 80vw;
+    color: color-mix(in srgb, var(--on-dark) 85%, transparent);
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+.photo-viewer-caption {
+    font-size: 14px;
+}
+
+.photo-viewer-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.photo-viewer-count {
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* 中等宽度：一行改两格 */
+@media (max-width: 900px) {
+    .photo-card,
+    .photo-item {
+        flex: 0 0 calc((100% - 1rem) / 2);
+        max-width: calc((100% - 1rem) / 2);
+    }
+}
+
+/* 窄屏：一行一格，翻页按钮让位给滑动 */
+@media (max-width: 560px) {
+    .photo-card,
+    .photo-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .photo-viewer-side {
+        display: none;
+    }
+}

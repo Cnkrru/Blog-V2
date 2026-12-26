@@ -1,0 +1,189 @@
+/* 视图切换：分类 / 年份 / 月份三个胶囊按钮 */
+.category-tabs {
+    width: fit-content;
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+}
+
+.category-tab {
+    padding: 4px 16px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        color 0.25s ease,
+        background-color 0.2s ease;
+}
+
+.category-tab:hover {
+    color: var(--text);
+}
+
+.category-tab.is-active {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* 视图容器：非当前视图隐藏，.category-view 没写 display 也要让类切换生效 */
+.category-view.is-hidden {
+    display: none;
+}
+
+/* 分组卡片：组头可点，组体靠 max-height 过渡做展开动画 */
+.category-group {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.category-group:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--accent);
+}
+
+.category-group-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.category-group-head:hover,
+.category-group-head.is-active {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.category-group-name {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.category-group-count {
+    margin-right: auto;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+/* 箭头：用两条边框拼，避免不同字体下 ▾ 的字形对不齐 */
+.category-group-arrow {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 1.5px solid var(--text-soft);
+    border-bottom: 1.5px solid var(--text-soft);
+    transform: rotate(45deg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.category-group-arrow.is-open {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+}
+
+/* 组体：收起时高度为 0，展开给一个足够大的 max-height，靠过渡做动画 */
+.category-group-body {
+    max-height: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category-group-body.is-open {
+    max-height: 200rem;
+}
+
+.category-group-list {
+    overflow: hidden;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1.5rem 0.5rem 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    transition:
+        background-color 0.15s ease,
+        padding-left 0.2s ease;
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.category-item:hover {
+    padding-left: 24px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    text-decoration: none;
+}
+
+.category-item-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.category-item-tags {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+}
+
+.category-item-tag {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--text-soft);
+    font-size: 11px;
+}
+
+.category-item-date {
+    flex-shrink: 0;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+/* 窄屏：组头与条目内边距收一档，标签让位给标题 */
+@media (max-width: 640px) {
+    .category-group-head {
+        padding: 0.8rem 1rem;
+    }
+
+    .category-item {
+        gap: 0.6rem;
+        padding: 0.45rem 1rem 0.45rem 12px;
+    }
+
+    .category-item-tags {
+        display: none;
+    }
+}

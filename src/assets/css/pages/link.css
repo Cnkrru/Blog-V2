@@ -1,0 +1,197 @@
+/* 友链卡片：一行两张，悬停轻微上浮 */
+.link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.link-card {
+    display: flex;
+    flex: 0 0 calc(50% - 0.5rem);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    max-width: calc(50% - 0.5rem);
+    min-height: 110px;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    color: var(--text);
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* 卡片隐藏：分页按类切换 */
+.link-card.is-hidden {
+    display: none;
+}
+
+.link-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+}
+
+.link-name {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.link-des {
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+/* 分页区：上一页 / 分类名页码 / 下一页 / 分类下拉 */
+.link-pager-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 4px;
+}
+
+.link-pager-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.link-page-numbers {
+    display: contents;
+}
+
+.link-page-side,
+.link-page-num {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.link-page-side:hover:not(:disabled),
+.link-page-num:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.link-page-side:active:not(:disabled),
+.link-page-num:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+}
+
+.link-page-side:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.link-page-num {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 1rem;
+}
+
+.link-page-num.is-active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.link-pager-info {
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+/* 分类下拉：悬浮在按钮上方，点外部收起 */
+.link-category-wrap {
+    position: relative;
+}
+
+.link-dropdown {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-float);
+    animation: dropdown-in 0.2s ease;
+}
+
+/* 下拉隐藏：按类切换，自己写了 display 需要单独让位 */
+.link-dropdown.is-hidden {
+    display: none;
+}
+
+@keyframes dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.link-dropdown-item {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.link-dropdown-item:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.link-dropdown-item.is-active {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* 窄屏：友链折成一列，分页按钮收一档 */
+@media (max-width: 640px) {
+    .link-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+        min-height: 92px;
+    }
+
+    .link-page-side,
+    .link-page-num {
+        padding: 0.4rem 1rem;
+        font-size: 13px;
+    }
+
+    .link-page-num {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 0.75rem;
+    }
+}

@@ -1,25 +1,12 @@
-import path from 'node:path'
-import fs from 'node:fs'
-import url from 'node:url'
-import MarkdownIt from 'markdown-it'
-
-// test1
-console.log('//==============================//')
-const fileUrl = import.meta.url
-const parseRes = path.parse(fileUrl)
-console.log(fileUrl)
-console.log(url.fileURLToPath(fileUrl))
-console.log(parseRes)
-
-// test2
-console.log('//==============================//')
-const filePath = url.fileURLToPath(fileUrl)
-const testMdPath = path.join(filePath, '..', 'test.md')
-const testOutPath = path.join(filePath, '..', 'dist', 'test.html')
-const md = new MarkdownIt()
-// console.log(testMdPath)
-let testMd = String(fs.readFileSync(testMdPath))
-// console.log(testMd)
-const result = md.render(testMd)
-// console.log(result)
-fs.writeFileSync(testOutPath, result)
+import { test1 } from './src/test1.js'
+import { test2 } from './src/test2.js'
+import { test3 } from './src/test3.js'
+import { test4 } from './src/test4.js'
+import { test5 } from './src/test5.js'
+import { test6 } from './src/test6.js'
+// test1()
+// test2()
+// test3()
+// test4()
+// test5()
+test6()

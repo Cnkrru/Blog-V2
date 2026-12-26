@@ -1,0 +1,101 @@
+/* 主题变量：亮色放 .light，暗色放 .dark，由 theme.js 给 body 挂类后生效 */
+.light {
+    --bg: #f6f7f9;
+    --bg-soft: #ffffff;
+    --text: #1f2328;
+    --text-soft: #5c6570;
+    --border: #e4e7eb;
+    --link: #2f6feb;
+    --accent: #2f6feb;
+    --tag-bg: #eef1f5;
+    --code-bg: #ffffff;
+    --code-head-bg: #eef1f5;
+    --admo-tip: #1a7f37;
+    --admo-info: #0969da;
+    --admo-warn: #9a6700;
+    --admo-error: #cf222e;
+    --on-accent: #fff;
+    --toast-success: #22c55e;
+    --toast-warning: #f59e0b;
+    --toast-error: #ef4444;
+
+    /* 投影与遮罩：亮暗共用 */
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.1);
+    --shadow-menu: 0 12px 24px rgba(0, 0, 0, 0.16);
+    --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.28);
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --overlay: rgba(0, 0, 0, 0.45);
+
+    /* 终端窗口：模拟器恒为深色，不随亮暗切换 */
+    --terminal-bg: #1e1e1e;
+    --terminal-bar: #2d2d2d;
+    --terminal-fg: #d4d4d4;
+    --terminal-title: #999;
+    --terminal-cmd: #ffffff;
+    --terminal-red: #ff5f57;
+    --terminal-yellow: #febc2e;
+    --terminal-green: #28c840;
+
+    /* 深色底前景：图集封面与灯箱恒为深色底，文字与遮罩不随亮暗切换 */
+    --on-dark: #fff;
+    --photo-scrim: rgba(0, 0, 0, 0.82);
+    --photo-mask: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.62),
+        rgba(0, 0, 0, 0.24) 55%,
+        transparent
+    );
+    --shadow-text: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.dark {
+    --bg: #16181d;
+    --bg-soft: #1d2027;
+    --text: #e6e8eb;
+    --text-soft: #9aa4b2;
+    --border: #2a2e37;
+    --link: #79a6ff;
+    --accent: #79a6ff;
+    --tag-bg: #252a33;
+    --code-bg: #111318;
+    --code-head-bg: #1b1e25;
+
+    /* 亮色下代码文字由 shiki 内联色决定，这里只覆盖暗色 */
+    --code-fg: #d4d4d4;
+    --admo-tip: #3fb950;
+    --admo-info: #4493f8;
+    --admo-warn: #d29922;
+    --admo-error: #f85149;
+    --on-accent: #fff;
+    --toast-success: #22c55e;
+    --toast-warning: #f59e0b;
+    --toast-error: #ef4444;
+
+    /* 投影与遮罩：亮暗共用 */
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.1);
+    --shadow-menu: 0 12px 24px rgba(0, 0, 0, 0.16);
+    --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.28);
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --overlay: rgba(0, 0, 0, 0.45);
+
+    /* 终端窗口：模拟器恒为深色，不随亮暗切换 */
+    --terminal-bg: #1e1e1e;
+    --terminal-bar: #2d2d2d;
+    --terminal-fg: #d4d4d4;
+    --terminal-title: #999;
+    --terminal-cmd: #ffffff;
+    --terminal-red: #ff5f57;
+    --terminal-yellow: #febc2e;
+    --terminal-green: #28c840;
+
+    /* 深色底前景：图集封面与灯箱恒为深色底，文字与遮罩不随亮暗切换 */
+    --on-dark: #fff;
+    --photo-scrim: rgba(0, 0, 0, 0.82);
+    --photo-mask: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.62),
+        rgba(0, 0, 0, 0.24) 55%,
+        transparent
+    );
+    --shadow-text: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
