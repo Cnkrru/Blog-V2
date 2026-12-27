@@ -13,6 +13,7 @@ let langs = [
     'bash',
     'diff',
     'vue',
+    'go',
 ]
 
 // 写文章时的简写，统一换成 shiki 认的语言 id

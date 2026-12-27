@@ -152,7 +152,7 @@ function historyArea(history) {
 
 /*
  * fn:目录弹层
- * des:常驻按钮浮在回到顶部上方，点开用原生 dialog 居中展示目录；正文没有二三级标题时整块不输出
+ * des:常驻按钮浮在回到顶部上方，点开用原生 dialog 居中展示目录；正文没有二～五级标题时整块不输出
  * type:private
  * param:headings 正文标题数组
  * return：目录按钮与弹层的 HTML 文本，没有标题时为空串
@@ -160,7 +160,7 @@ function historyArea(history) {
 function tocArea(headings) {
     let list = ''
     for (let item of headings) {
-        if (item.level !== 2 && item.level !== 3) {
+        if (item.level < 2 || item.level > 5) {
             continue
         }
         list += `

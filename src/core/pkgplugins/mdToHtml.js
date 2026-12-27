@@ -91,7 +91,7 @@ function headingText(html) {
         .trim()
 }
 
-// 标题开标签挂 id：h1–h4 都生成锚点，文章页目录靠它跳转
+// 标题开标签挂 id：h1–h6 都生成锚点，文章页目录靠它跳转
 md.core.ruler.push('heading_id', (state) => {
     for (let i = 0; i < state.tokens.length; i++) {
         if (state.tokens[i].type !== 'heading_open') {
@@ -116,14 +116,14 @@ export function mdToHtml(text) {
 
 /*
  * fn:提取标题
- * des:从渲染好的正文里按出现顺序扫出带 id 的 h1–h4，文章页据此生成目录
+ * des:从渲染好的正文里按出现顺序扫出带 id 的 h1–h5，文章页据此生成目录
  * type:public
  * param:html 渲染后的 HTML 文本
  * return：标题数组，元素形如 { level, text, id }
  */
 export function getHeadings(html) {
     let list = []
-    let rule = /<h([1-4])\b([^>]*)>([\s\S]*?)<\/h\1>/g
+    let rule = /<h([1-5])\b([^>]*)>([\s\S]*?)<\/h\1>/g
     let match = rule.exec(html ?? '')
     while (match) {
         let id = (match[2].match(/\bid="([^"]*)"/) ?? [])[1]

@@ -288,9 +288,17 @@ html {
     color: var(--accent);
 }
 
-/* 三级标题在目录里缩进一档 */
+/* 三～五级标题在目录里逐级缩进 */
 .post-toc-item-l3 {
     padding-left: 1.4rem;
+}
+
+.post-toc-item-l4 {
+    padding-left: 2.2rem;
+}
+
+.post-toc-item-l5 {
+    padding-left: 3rem;
 }
 
 /* 上下篇：两列卡片，窄屏折成一列 */
