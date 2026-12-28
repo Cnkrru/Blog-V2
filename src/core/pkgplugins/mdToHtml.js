@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it'
+import anchor from 'markdown-it-anchor'
 import { highlightCode } from './highlight.js'
 import { renderPluginFence, setupMdPlugins } from '../mdplugins/index.js'
 
@@ -6,6 +7,16 @@ import { renderPluginFence, setupMdPlugins } from '../mdplugins/index.js'
 let md = new MarkdownIt({
     html: true,
     linkify: true,
+})
+
+// 标题锚点用官方插件：保留中文，空白与标点折成短横，同名标题插件自己加序号
+md.use(anchor, {
+    slugify: (text) =>
+        text
+            .trim()
+            .toLowerCase()
+            .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'section',
 })
 setupMdPlugins(md)
 
@@ -48,31 +59,6 @@ md.renderer.rules.fence = (tokens, idx, options, env) => {
 }
 
 /*
- * fn:标题 id
- * des:标题纯文本折成锚点：保留中文，空格与连续符号折成一个短横，去掉首尾短横；
- *      同名标题追加序号，序号记在 env 上，每次渲染都从 1 开始
- * type:private
- * param:text 标题纯文本
- * param:env 本次渲染的环境对象
- * return：标题 id
- */
-function headingId(text, env) {
-    let slug = text
-        .trim()
-        .toLowerCase()
-        .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-    if (!slug) {
-        slug = 'section'
-    }
-
-    let used = env.headingSeq ?? (env.headingSeq = new Map())
-    let count = used.get(slug) ?? 0
-    used.set(slug, count + 1)
-    return count === 0 ? slug : `${slug}-${count + 1}`
-}
-
-/*
  * fn:标题纯文本
  * des:去掉标题里的行内标签并还原常见实体，给目录显示用
  * type:private
@@ -90,18 +76,6 @@ function headingText(html) {
         .replace(/&amp;/g, '&')
         .trim()
 }
-
-// 标题开标签挂 id：h1–h6 都生成锚点，文章页目录靠它跳转
-md.core.ruler.push('heading_id', (state) => {
-    for (let i = 0; i < state.tokens.length; i++) {
-        if (state.tokens[i].type !== 'heading_open') {
-            continue
-        }
-        let inline = state.tokens[i + 1]
-        let text = md.renderer.renderInlineAsText(inline.children ?? [], state.options, state.env)
-        state.tokens[i].attrSet('id', headingId(text, state.env))
-    }
-})
 
 /*
  * fn:渲染 Markdown

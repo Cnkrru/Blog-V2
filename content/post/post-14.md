@@ -2,6 +2,9 @@
 order: 14
 title: Frontend-1-用前端技术写一个简单的音乐播放器
 date: '2026-12-27'
+updated: '2026-12-28'
+history:
+    - '2026-12-28 更新音乐列表的实现方法'
 category: 前端
 tags: [前端, HTML, CSS, Javascript]
 description: 记录如何写一个简单的音乐播放器
@@ -451,7 +454,7 @@ nextBtn.addEventListener('click',()=> {
 :::
 
 ### 最终效果
-![最终效果](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/music.png)
+![最终效果](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/music-1.png)
 
 ### js部分完整代码
 ```js
@@ -623,3 +626,89 @@ function formatTime(time) {
 
 musicInit()
 ```
+
+### 补充:音乐列表的简单实现方法
+#### 1. music.html增加一个盒子
+```html
+<div class="music-list"></div>
+```
+#### 2. 通过js渲染数据
+```js
+const musicListEl = document.querySelector('.music-list')
+
+function listItemView(id,artist,index) {
+    return `
+    <div class='list-item' data-id='${index}'>
+        <span class='item-name'>${id}</span>
+        <span class='item-artist'>${artist}</span>
+    </div>
+    `
+}
+
+function listViewInit() {
+    let listHtml = ''
+    for(let i = 0; i < musicList.length; i++) {
+        listHtml += listItemView(musicList[i].id,musicList[i].artist,i)
+    }
+    musicListEl.innerHTML = listHtml
+}
+```
+:::tip
+这里数据格式我改了一下，增加了id字段，把music字段改叫path,准备通过自定义HTML属性`data-id`来控制
+
+```js
+const musicList = [
+    {
+        id:'半点心',
+        path: 'static/music/半点心 - 草蜢.mp3',
+        cover: 'static/cover/半点心 - 草蜢.jpg',
+        artist: '草蜢',
+        duration: '03:52',
+    },
+    {
+        id:'打上花火',
+        path: 'static/music/打上花火 - Daoko、米津玄師.mp3',
+        cover: 'static/cover/打上花火 - Daoko、米津玄師.jpg',
+        artist: 'Daoko、米津玄師',
+        duration: '04:49',
+    },
+    {
+        id:'敢爱敢做',
+        path: 'static/music/敢爱敢做 - 林子祥.mp3',
+        cover: 'static/cover/敢爱敢做 - 林子祥.jpg',
+        artist: '林子祥',
+        duration: '04:59',
+    },
+    {
+        id:'晚风心里吹',
+        path: 'static/music/晚风心里吹 - 阿梨粤.mp3',
+        cover: 'static/cover/晚风心里吹 - 阿梨粤.jpg',
+        artist: '阿梨粤',
+        duration: '03:06',
+    },
+]
+```
+:::
+
+#### 3. 给列表每一项绑定事件
+```js
+function listItemEvent(event) {
+    let item = event.target.closest('.list-item')
+    if(!item) {
+        return
+    }
+    index = Number(item.dataset.id)
+    changeMusic()
+}
+
+musicListEl.addEventListener('click',listItemEvent)
+
+```
+
+#### 4. 初始化一下列表
+```js
+listViewInit()
+```
+
+#### 5. 最终效果
+![最终效果](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-14/music-2.png)

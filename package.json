@@ -25,6 +25,7 @@
   "dependencies": {
     "gray-matter": "^4.0.3",
     "markdown-it": "^15.1.1",
+    "markdown-it-anchor": "^10.1.1",
     "minisearch": "^7.3.0",
     "shiki": "^4.6.1"
   }
