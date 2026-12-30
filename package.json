@@ -19,7 +19,7 @@
   "main": "src/index.js",
   "scripts": {
     "build": "node src/cli/build.js",
-    "dev": "node src/cli/dev.js",
+    "dev": "npm run build && serve dist -l 5174",
     "test": "node test/index.js"
   },
   "dependencies": {
@@ -28,5 +28,8 @@
     "markdown-it-anchor": "^10.1.1",
     "minisearch": "^7.3.0",
     "shiki": "^4.6.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
   }
 }
